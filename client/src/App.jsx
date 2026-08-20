@@ -1,0 +1,150 @@
+import React, { useState, useEffect } from 'react';
+import { UserAPI } from './api/client';
+import { useGames } from './hooks/useGames';
+import { usePriceAlerts } from './hooks/usePriceAlerts';
+import { useRecommendations } from './hooks/useRecommendations';
+import { Header } from './components/common/Header';
+import { PriceAlertModal } from './components/PriceAlertModal/PriceAlertModal';
+import { HomePage } from './pages/HomePage';
+import { WishlistPage } from './pages/WishlistPage';
+import { RecommendationsPage } from './pages/RecommendationsPage';
+import { CheckCircle2, AlertCircle } from 'lucide-react';
+
+export function App() {
+  const [activeTab, setActiveTab] = useState('explore');
+  const [currentUser, setCurrentUser] = useState(null);
+  const [modalState, setModalState] = useState({ isOpen: false, game: null, alert: null });
+  const [toast, setToast] = useState(null);
+
+  // Carrega usuário de demonstração/sessão
+  useEffect(() => {
+    UserAPI.getDefaultUser()
+      .then((user) => setCurrentUser(user))
+      .catch((err) => console.error('Erro ao carregar usuário:', err));
+  }, []);
+
+  // Custom Hooks
+  const gamesHook = useGames();
+  const alertsHook = usePriceAlerts(currentUser?._id);
+  const recommendationsHook = useRecommendations(currentUser?._id);
+
+  // Toast feedback helper
+  const showToast = (message, type = 'success') => {
+    setToast({ message, type });
+    setTimeout(() => setToast(null), 4000);
+  };
+
+  const handleOpenAlertModal = (game, alert = null) => {
+    setModalState({
+      isOpen: true,
+      game,
+      alert: alert || alertsHook.getAlertForGame(game._id) || null,
+    });
+  };
+
+  const handleSaveAlert = async (game, targetPrice) => {
+    const res = await alertsHook.addOrUpdateAlert(game._id, targetPrice);
+    if (res.success) {
+      showToast(`Alerta para "${game.name}" configurado para R$ ${targetPrice.toFixed(2)}!`);
+      setModalState({ isOpen: false, game: null, alert: null });
+      // Atualiza também as recomendações caso novas tags tenham entrado
+      recommendationsHook.refetch();
+    } else {
+      showToast(res.error || 'Falha ao salvar alerta', 'error');
+    }
+  };
+
+  const handleRemoveAlert = async (alertId) => {
+    const res = await alertsHook.removeAlert(alertId);
+    if (res.success) {
+      showToast('Jogo removido da Wishlist');
+      recommendationsHook.refetch();
+    } else {
+      showToast(res.error, 'error');
+    }
+  };
+
+  const handleSimulateCronCheck = async () => {
+    const res = await alertsHook.triggerPriceCheck();
+    if (res.success) {
+      showToast(
+        `Cron Executado! ${res.data?.totalChecked || 0} verificados, ${res.data?.alertsTriggered || 0} dispararam e-mail.`
+      );
+      recommendationsHook.refetch();
+    } else {
+      showToast(res.error || 'Erro ao executar verificação', 'error');
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
+      {/* Top Navigation */}
+      <Header
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
+        user={currentUser}
+        onSimulateCheck={handleSimulateCronCheck}
+        isChecking={alertsHook.actionLoading}
+      />
+
+      {/* Main Content Area */}
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        {activeTab === 'explore' && (
+          <HomePage
+            games={gamesHook.games}
+            loading={gamesHook.loading}
+            error={gamesHook.error}
+            query={gamesHook.query}
+            setQuery={gamesHook.setQuery}
+            alertsHook={alertsHook}
+            onOpenAlertModal={handleOpenAlertModal}
+          />
+        )}
+
+        {activeTab === 'wishlist' && (
+          <WishlistPage
+            alerts={alertsHook.alerts}
+            loading={alertsHook.loading}
+            onRemove={handleRemoveAlert}
+            onOpenAlertModal={handleOpenAlertModal}
+            onTriggerCheck={handleSimulateCronCheck}
+            actionLoading={alertsHook.actionLoading}
+          />
+        )}
+
+        {activeTab === 'recommendations' && (
+          <RecommendationsPage
+            recommendations={recommendationsHook.recommendations}
+            profileSummary={recommendationsHook.profileSummary}
+            loading={recommendationsHook.loading}
+            onOpenAlertModal={handleOpenAlertModal}
+          />
+        )}
+      </main>
+
+      {/* Price Alert Config Modal */}
+      <PriceAlertModal
+        game={modalState.game}
+        currentAlert={modalState.alert}
+        isOpen={modalState.isOpen}
+        onClose={() => setModalState({ isOpen: false, game: null, alert: null })}
+        onSave={handleSaveAlert}
+        loading={alertsHook.actionLoading}
+      />
+
+      {/* Notification Toast */}
+      {toast && (
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-xl shadow-2xl bg-slate-900 border border-slate-700 text-white animate-bounce-short">
+          {toast.type === 'success' ? (
+            <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+          ) : (
+            <AlertCircle className="w-5 h-5 text-rose-400" />
+          )}
+          <span className="text-sm font-medium">{toast.message}</span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default App;
