@@ -56,8 +56,12 @@ export function ThemeSwitcher({ currentTheme, onSelectTheme }) {
         }`}
       >
         <Palette className="w-5 h-5 animate-pulse" />
-        <span className="text-[9px] font-black uppercase tracking-widest vertical-rl writing-mode-vertical rotate-180 hidden sm:block">
-          TEMAS
+        <span className="text-[9px] font-black uppercase tracking-wider flex flex-col items-center leading-none gap-0.5 hidden sm:flex">
+          <span>T</span>
+          <span>E</span>
+          <span>M</span>
+          <span>A</span>
+          <span>S</span>
         </span>
       </button>
 
