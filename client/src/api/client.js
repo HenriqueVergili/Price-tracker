@@ -31,6 +31,17 @@ export const GamesAPI = {
   },
 };
 
+export const FavoritesAPI = {
+  getUserFavorites: async (userId) => {
+    const res = await api.get(`/favorites/user/${userId}`);
+    return res.data.data;
+  },
+  toggleFavorite: async (userId, gameId) => {
+    const res = await api.post('/favorites/toggle', { userId, gameId });
+    return res.data;
+  },
+};
+
 export const AlertsAPI = {
   getUserAlerts: async (userId) => {
     const res = await api.get(`/alerts/user/${userId}`);

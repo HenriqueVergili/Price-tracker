@@ -1,58 +1,137 @@
-import React from 'react';
-import { Trash2, Bell, CheckCircle2, AlertTriangle, RefreshCw, ExternalLink, Tag } from 'lucide-react';
+import React, { useState } from 'react';
+import { Trash2, Bell, Heart, CheckCircle2, AlertTriangle, RefreshCw, ExternalLink, Sparkles, Filter } from 'lucide-react';
 
 export function WishlistPage({
-  alerts,
+  alerts = [],
+  favorites = [],
   loading,
-  onRemove,
+  onRemoveAlert,
+  onToggleFavorite,
   onOpenAlertModal,
   onTriggerCheck,
   actionLoading,
 }) {
+  const [filterType, setFilterType] = useState('all'); // 'all' | 'favorites' | 'alerts'
+
+  // Combina jogos favoritos e jogos com alerta de preço sem duplicações
+  const gamesMap = new Map();
+
+  favorites.forEach((fav) => {
+    if (fav.game?._id) {
+      gamesMap.set(fav.game._id, {
+        game: fav.game,
+        favoriteId: fav._id,
+        isFavorited: true,
+        alert: null,
+      });
+    }
+  });
+
+  alerts.forEach((alt) => {
+    if (alt.game?._id) {
+      const existing = gamesMap.get(alt.game._id);
+      if (existing) {
+        existing.alert = alt;
+      } else {
+        gamesMap.set(alt.game._id, {
+          game: alt.game,
+          favoriteId: null,
+          isFavorited: false,
+          alert: alt,
+        });
+      }
+    }
+  });
+
+  const allItems = Array.from(gamesMap.values());
+
+  const filteredItems = allItems.filter((item) => {
+    if (filterType === 'favorites') return item.isFavorited;
+    if (filterType === 'alerts') return item.alert !== null;
+    return true;
+  });
+
   return (
     <div className="space-y-6 animate-fadeIn">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-800">
         <div>
           <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-            <Bell className="w-6 h-6 text-indigo-400" />
-            Meus Jogos Favoritados & Alertas
+            <Heart className="w-6 h-6 text-rose-500 fill-rose-500" />
+            Minha Coleção & Alertas
           </h2>
           <p className="text-sm text-slate-400">
-            Acompanhe o status do preço alvo e receba avisos por e-mail quando o preço baixar.
+            Gerencie seus jogos favoritos (para recomendações) e seus alertas de preço na Steam.
           </p>
         </div>
 
         <button
           onClick={onTriggerCheck}
           disabled={actionLoading}
-          className="flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white font-semibold text-sm rounded-xl shadow-lg transition"
+          className="flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white font-semibold text-sm rounded-xl shadow-lg transition disabled:opacity-50"
         >
           <RefreshCw className={`w-4 h-4 ${actionLoading ? 'animate-spin' : ''}`} />
-          Verificar Preços Agora (Steam Sync)
+          {actionLoading ? 'Verificando...' : 'Verificar Preços Steam Agora'}
+        </button>
+      </div>
+
+      {/* Filter Tabs */}
+      <div className="flex items-center gap-2 border-b border-slate-800/80 pb-2 overflow-x-auto">
+        <button
+          onClick={() => setFilterType('all')}
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+            filterType === 'all'
+              ? 'bg-slate-800 text-white border border-slate-700 shadow-md'
+              : 'text-slate-400 hover:text-white hover:bg-slate-900'
+          }`}
+        >
+          <Filter className="w-3.5 h-3.5" />
+          Todos ({allItems.length})
+        </button>
+
+        <button
+          onClick={() => setFilterType('favorites')}
+          className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+            filterType === 'favorites'
+              ? 'bg-rose-950 text-rose-300 border border-rose-800/60 shadow-md shadow-rose-950/50'
+              : 'text-slate-400 hover:text-rose-400 hover:bg-slate-900'
+          }`}
+        >
+          <Heart className="w-3.5 h-3.5 fill-rose-500 text-rose-500" />
+          Favoritos ({favorites.length})
+        </button>
+
+        <button
+          onClick={() => setFilterType('alerts')}
+          className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+            filterType === 'alerts'
+              ? 'bg-amber-950 text-amber-300 border border-amber-800/60 shadow-md shadow-amber-950/50'
+              : 'text-slate-400 hover:text-amber-400 hover:bg-slate-900'
+          }`}
+        >
+          <Bell className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+          Alertas de Preço ({alerts.length})
         </button>
       </div>
 
       {loading ? (
-        <div className="text-center py-20 text-slate-400">Carregando seus alertas...</div>
-      ) : alerts.length === 0 ? (
+        <div className="text-center py-20 text-slate-400">Carregando sua coleção...</div>
+      ) : filteredItems.length === 0 ? (
         <div className="text-center py-20 glass-panel rounded-2xl space-y-3">
-          <p className="text-slate-300 font-medium">Sua Wishlist está vazia!</p>
+          <p className="text-slate-300 font-medium">Nenhum jogo encontrado nesta categoria.</p>
           <p className="text-xs text-slate-500">
-            Vá até a aba "Explorar Jogos", busque seus títulos favoritos e clique no coração para configurar seu preço alvo.
+            Vá até a aba "Explorar Jogos" e clique no ❤️ para favoritar ou no 🔔 para monitorar o preço!
           </p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {alerts.map((alert) => {
-            const game = alert.game;
-            if (!game) return null;
-            const targetMet = (game.currentPrice || 0) <= alert.targetPrice;
+          {filteredItems.map(({ game, isFavorited, alert }) => {
             const hasDiscount = game.discountPercent > 0;
+            const targetMet = alert ? (game.currentPrice || 0) <= alert.targetPrice : false;
 
             return (
               <div
-                key={alert._id}
+                key={game._id}
                 className="glass-card rounded-2xl overflow-hidden border border-slate-800 flex flex-col justify-between"
               >
                 <div>
@@ -71,26 +150,53 @@ export function WishlistPage({
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
 
-                    {/* Status badge */}
-                    <div className="absolute top-3 left-3">
-                      {targetMet ? (
-                        <span className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/90 text-white text-xs font-bold shadow-lg">
-                          <CheckCircle2 className="w-3.5 h-3.5" /> Preço Atingido!
+                    {/* Status Badges */}
+                    <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                      {isFavorited && (
+                        <span className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-600/90 text-white text-[11px] font-bold shadow-lg">
+                          <Heart className="w-3 h-3 fill-white" /> Favorito
                         </span>
-                      ) : (
-                        <span className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/80 text-white text-xs font-bold shadow-lg">
-                          <AlertTriangle className="w-3.5 h-3.5" /> Monitorando
-                        </span>
+                      )}
+
+                      {alert && (
+                        targetMet ? (
+                          <span className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/90 text-white text-[11px] font-bold shadow-lg">
+                            <CheckCircle2 className="w-3 h-3" /> Preço Atingido!
+                          </span>
+                        ) : (
+                          <span className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/90 text-slate-950 text-[11px] font-black shadow-lg">
+                            <Bell className="w-3 h-3 fill-slate-950" /> Alerta Ativo
+                          </span>
+                        )
                       )}
                     </div>
 
-                    <button
-                      onClick={() => onRemove(alert._id)}
-                      title="Remover alerta"
-                      className="absolute top-3 right-3 p-2 bg-slate-900/80 hover:bg-rose-600 text-slate-400 hover:text-white rounded-xl transition"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
+                    {/* Quick action buttons */}
+                    <div className="absolute top-3 right-3 flex items-center gap-1.5">
+                      {/* Heart Toggle */}
+                      <button
+                        onClick={() => onToggleFavorite(game)}
+                        title={isFavorited ? "Remover dos Favoritos" : "Favoritar"}
+                        className={`p-2 rounded-xl backdrop-blur-md transition ${
+                          isFavorited
+                            ? 'bg-rose-600 text-white shadow-md'
+                            : 'bg-slate-900/80 text-slate-400 hover:text-rose-400'
+                        }`}
+                      >
+                        <Heart className={`w-4 h-4 ${isFavorited ? 'fill-white' : ''}`} />
+                      </button>
+
+                      {/* Remove Alert Button if exists */}
+                      {alert && (
+                        <button
+                          onClick={() => onRemoveAlert(alert._id)}
+                          title="Remover alerta de preço"
+                          className="p-2 bg-slate-900/80 hover:bg-rose-600 text-slate-400 hover:text-white rounded-xl transition"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      )}
+                    </div>
                   </div>
 
                   {/* Body */}
@@ -117,7 +223,7 @@ export function WishlistPage({
                         </span>
                         <div className="flex items-baseline gap-1">
                           <span className="text-base font-bold text-emerald-400">
-                            {game.isFree ? 'Grátis' : `R$ ${game.currentPrice?.toFixed(2) || '0.00'}`}
+                            {game.isFree ? 'Grátis' : `R$ ${game.currentPrice ? game.currentPrice.toFixed(2) : '0.00'}`}
                           </span>
                           {hasDiscount && (
                             <span className="text-[10px] text-emerald-300 font-bold bg-emerald-950 px-1 rounded">
@@ -126,31 +232,55 @@ export function WishlistPage({
                           )}
                         </div>
                       </div>
+
                       <div>
                         <span className="text-[10px] text-slate-400 uppercase font-semibold block">
-                          Preço Alvo
+                          Alerta de Preço
                         </span>
-                        <p className="text-base font-bold text-amber-400">
-                          R$ {alert.targetPrice?.toFixed(2)}
-                        </p>
+                        {alert ? (
+                          <p className="text-base font-bold text-amber-400">
+                            R$ {alert.targetPrice.toFixed(2)}
+                          </p>
+                        ) : (
+                          <button
+                            onClick={() => onOpenAlertModal(game)}
+                            className="text-xs text-indigo-400 hover:text-indigo-300 font-semibold mt-1 block"
+                          >
+                            + Criar Alerta
+                          </button>
+                        )}
                       </div>
                     </div>
                   </div>
                 </div>
 
                 {/* Footer action */}
-                <div className="p-4 border-t border-slate-800/80 bg-slate-900/40 flex items-center justify-between">
-                  <span className="text-xs text-slate-400">
-                    {alert.lastNotifiedAt
-                      ? `Notificado em: ${new Date(alert.lastNotifiedAt).toLocaleDateString()}`
-                      : 'Aguardando atingir o alvo'}
-                  </span>
-                  <button
-                    onClick={() => onOpenAlertModal(game, alert)}
-                    className="text-xs font-semibold text-indigo-400 hover:text-indigo-300"
-                  >
-                    Editar Alvo
-                  </button>
+                <div className="p-4 border-t border-slate-800/80 bg-slate-900/40 flex items-center justify-between text-xs">
+                  {alert ? (
+                    <>
+                      <span className="text-slate-400">
+                        {alert.lastNotifiedAt
+                          ? `Avisado: ${new Date(alert.lastNotifiedAt).toLocaleDateString()}`
+                          : 'Monitorando queda'}
+                      </span>
+                      <button
+                        onClick={() => onOpenAlertModal(game, alert)}
+                        className="font-semibold text-indigo-400 hover:text-indigo-300"
+                      >
+                        Editar Alerta
+                      </button>
+                    </>
+                  ) : (
+                    <div className="w-full flex items-center justify-between">
+                      <span className="text-slate-500">Apenas favoritado (Recomendações)</span>
+                      <button
+                        onClick={() => onOpenAlertModal(game)}
+                        className="font-semibold text-amber-400 hover:text-amber-300 flex items-center gap-1"
+                      >
+                        <Bell className="w-3.5 h-3.5" /> Monitorar Preço
+                      </button>
+                    </div>
+                  )}
                 </div>
               </div>
             );

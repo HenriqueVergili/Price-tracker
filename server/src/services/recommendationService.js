@@ -1,4 +1,5 @@
 import { PriceAlert } from '../models/PriceAlert.js';
+import { Favorite } from '../models/Favorite.js';
 import { Game } from '../models/Game.js';
 
 export class RecommendationService {
@@ -71,17 +72,25 @@ export class RecommendationService {
    * Retorna os jogos recomendados para o usuário.
    */
   static async getRecommendationsForUser(userId, limit = 12) {
-    // 1. Busca os jogos favoritados pelo usuário
-    const userAlerts = await PriceAlert.find({ user: userId })
-      .populate('game')
-      .lean();
+    // 1. Busca tanto os jogos explicitamente favoritados quanto com alerta
+    const [userFavorites, userAlerts] = await Promise.all([
+      Favorite.find({ user: userId }).populate('game').lean(),
+      PriceAlert.find({ user: userId }).populate('game').lean(),
+    ]);
 
-    const favoritedGames = (userAlerts || [])
-      .map((alert) => alert.game)
-      .filter(Boolean);
+    // Combina e deduplica os jogos conhecidos do usuário
+    const knownGamesMap = new Map();
+    (userFavorites || []).forEach((fav) => {
+      if (fav.game?._id) knownGamesMap.set(fav.game._id.toString(), fav.game);
+    });
+    (userAlerts || []).forEach((alert) => {
+      if (alert.game?._id) knownGamesMap.set(alert.game._id.toString(), alert.game);
+    });
+
+    const userGames = Array.from(knownGamesMap.values());
 
     // Se o usuário não favoritou nada, retorna os mais bem avaliados como fallback
-    if (favoritedGames.length === 0) {
+    if (userGames.length === 0) {
       const topGames = await Game.find().sort({ rating: -1 }).limit(limit).lean();
       return {
         profileSummary: { totalFavorites: 0, topGenres: [], topTags: [] },
@@ -93,10 +102,10 @@ export class RecommendationService {
       };
     }
 
-    const favoritedGameIds = favoritedGames.map((g) => g._id);
+    const knownGameIds = userGames.map((g) => g._id);
 
     // 2. Extrai os pesos de tags e gêneros
-    const { tagWeights, genreWeights } = this.extractUserPreferences(favoritedGames);
+    const { tagWeights, genreWeights } = this.extractUserPreferences(userGames);
 
     // Identifica top 5 gêneros e top 8 tags para estatísticas e query
     const sortedGenres = Array.from(genreWeights.entries())
@@ -112,7 +121,7 @@ export class RecommendationService {
 
     // 3. Busca candidatos no banco que tenham pelo menos uma das tags/gêneros favoritos
     let candidateGames = await Game.find({
-      _id: { $nin: favoritedGameIds },
+      _id: { $nin: knownGameIds },
       $or: [
         { 'genres.slug': { $in: topGenreSlugs } },
         { 'tags.slug': { $in: topTagSlugs } },
@@ -130,7 +139,7 @@ export class RecommendationService {
           
           // Re-consulta o banco para incluir os novos jogos inseridos
           candidateGames = await Game.find({
-            _id: { $nin: favoritedGameIds },
+            _id: { $nin: knownGameIds },
             $or: [
               { 'genres.slug': { $in: topGenreSlugs } },
               { 'tags.slug': { $in: topTagSlugs } },

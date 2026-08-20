@@ -10,20 +10,22 @@ export function HomePage({
   query,
   setQuery,
   alertsHook,
+  favoritesHook,
   onOpenAlertModal,
+  onToggleFavorite,
 }) {
   return (
     <div className="space-y-8 animate-fadeIn">
       {/* Hero Section */}
       <div className="text-center max-w-3xl mx-auto space-y-4 pt-4 pb-2">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-semibold">
-          <Sparkles className="w-3.5 h-3.5" /> RAWG API + Price Tracking
+          <Sparkles className="w-3.5 h-3.5" /> Steam Prices + RAWG Engine
         </div>
         <h2 className="text-3xl md:text-4xl font-extrabold text-white tracking-tight">
           Encontre seus jogos favoritos pelo <span className="text-indigo-400">melhor preço</span>
         </h2>
         <p className="text-slate-400 text-sm md:text-base">
-          Pesquise no catálogo global da RAWG, monitore quedas de preço e receba recomendações inteligentes baseadas nas tags que você mais curte.
+          Favorite jogos para receber recomendações por tags similares e crie alertas para ser notificado por e-mail quando o preço cair na Steam.
         </p>
 
         {/* Search Bar */}
@@ -42,7 +44,7 @@ export function HomePage({
       {loading && (
         <div className="flex flex-col items-center justify-center py-20 gap-3 text-indigo-400">
           <Loader2 className="w-8 h-8 animate-spin" />
-          <p className="text-sm text-slate-400">Buscando jogos na RAWG...</p>
+          <p className="text-sm text-slate-400">Buscando jogos na RAWG & Steam...</p>
         </div>
       )}
 
@@ -68,8 +70,9 @@ export function HomePage({
                 <GameCard
                   key={game.rawgId || game._id}
                   game={game}
-                  isFavorited={alertsHook.isFavorited(game._id) || alertsHook.isFavorited(game.rawgId)}
-                  alert={alertsHook.getAlertForGame(game._id) || alertsHook.getAlertForGame(game.rawgId)}
+                  isFavorited={favoritesHook?.isFavorited(game._id) || favoritesHook?.isFavorited(game.rawgId)}
+                  alert={alertsHook?.getAlertForGame(game._id) || alertsHook?.getAlertForGame(game.rawgId)}
+                  onFavoriteClick={onToggleFavorite}
                   onOpenAlertModal={onOpenAlertModal}
                 />
               ))}

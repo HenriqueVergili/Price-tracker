@@ -6,6 +6,9 @@ export function RecommendationsPage({
   recommendations,
   profileSummary,
   loading,
+  favoritesHook,
+  alertsHook,
+  onToggleFavorite,
   onOpenAlertModal,
 }) {
   return (
@@ -23,7 +26,7 @@ export function RecommendationsPage({
               Jogos Recomendados Para Você
             </h2>
             <p className="text-slate-400 text-sm">
-              Algoritmo de relevância que cruza as tags dos jogos na sua Wishlist para encontrar novos títulos.
+              Algoritmo de relevância que cruza as tags dos seus jogos favoritos para sugerir novos títulos similares.
             </p>
           </div>
         </div>
@@ -76,7 +79,7 @@ export function RecommendationsPage({
         <div className="text-center py-20 glass-panel rounded-2xl space-y-3">
           <p className="text-slate-300 font-medium">Nenhuma recomendação disponível no momento.</p>
           <p className="text-xs text-slate-500">
-            Adicione jogos à sua Wishlist para que o motor possa calibrar suas preferências!
+            Favorite jogos no catálogo clicando no ❤️ para que o motor calibre seus gostos!
           </p>
         </div>
       ) : (
@@ -95,8 +98,10 @@ export function RecommendationsPage({
               <GameCard
                 key={game._id || game.rawgId}
                 game={game}
-                isFavorited={false}
+                isFavorited={favoritesHook?.isFavorited(game._id) || favoritesHook?.isFavorited(game.rawgId)}
+                alert={alertsHook?.getAlertForGame(game._id) || alertsHook?.getAlertForGame(game.rawgId)}
                 showScore={true}
+                onFavoriteClick={onToggleFavorite}
                 onOpenAlertModal={onOpenAlertModal}
               />
             ))}

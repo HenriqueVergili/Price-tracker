@@ -59,20 +59,34 @@ export function GameCard({
           </div>
         )}
 
-        {/* Favorite / Alert Button */}
-        {!showScore && (
+        {/* Top Right Action Buttons: Favorite (Heart) & Price Alert (Bell) */}
+        <div className="absolute top-3 right-3 flex items-center gap-1.5 z-10">
+          {/* 1-Click Favorite Button (Feeds Recommendations) */}
           <button
-            onClick={() => onOpenAlertModal(game)}
-            title={isFavorited ? "Configurar Alerta / Favorito" : "Favoritar e Criar Alerta"}
-            className={`absolute top-3 right-3 p-2 rounded-xl backdrop-blur-md transition-all ${
+            onClick={() => onFavoriteClick && onFavoriteClick(game)}
+            title={isFavorited ? "Remover dos Favoritos" : "Favoritar Jogo (Alimenta Recomendações)"}
+            className={`p-2 rounded-xl backdrop-blur-md transition-all shadow-md ${
               isFavorited
-                ? 'bg-rose-600 text-white shadow-lg shadow-rose-600/30 ring-2 ring-rose-400'
-                : 'bg-slate-900/80 text-slate-300 hover:text-white hover:bg-rose-600/80'
+                ? 'bg-rose-600 text-white shadow-rose-600/30 ring-2 ring-rose-400'
+                : 'bg-slate-900/80 text-slate-400 hover:text-rose-400 hover:bg-slate-800'
             }`}
           >
             <Heart className={`w-4 h-4 ${isFavorited ? 'fill-white' : ''}`} />
           </button>
-        )}
+
+          {/* Price Alert Button (Opens Modal) */}
+          <button
+            onClick={() => onOpenAlertModal && onOpenAlertModal(game, alert)}
+            title={alert ? `Alerta ativo: R$ ${alert.targetPrice.toFixed(2)}` : "Criar Alerta de Preço por E-mail"}
+            className={`p-2 rounded-xl backdrop-blur-md transition-all shadow-md ${
+              alert
+                ? 'bg-amber-500 text-slate-950 shadow-amber-500/30 ring-2 ring-amber-300 font-bold'
+                : 'bg-slate-900/80 text-slate-400 hover:text-amber-400 hover:bg-slate-800'
+            }`}
+          >
+            <Bell className={`w-4 h-4 ${alert ? 'fill-slate-950' : ''}`} />
+          </button>
+        </div>
       </div>
 
       {/* Card Content */}

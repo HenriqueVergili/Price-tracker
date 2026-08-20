@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { UserAPI } from './api/client';
 import { useGames } from './hooks/useGames';
 import { usePriceAlerts } from './hooks/usePriceAlerts';
+import { useFavorites } from './hooks/useFavorites';
 import { useRecommendations } from './hooks/useRecommendations';
 import { Header } from './components/common/Header';
 import { PriceAlertModal } from './components/PriceAlertModal/PriceAlertModal';
@@ -60,6 +61,7 @@ export function App() {
   // Custom Hooks
   const gamesHook = useGames();
   const alertsHook = usePriceAlerts(currentUser?._id);
+  const favoritesHook = useFavorites(currentUser?._id);
   const recommendationsHook = useRecommendations(currentUser?._id);
 
   // Toast feedback helper
@@ -76,12 +78,22 @@ export function App() {
     });
   };
 
+  const handleToggleFavorite = async (game) => {
+    const res = await favoritesHook.toggleFavorite(game._id);
+    if (res.success) {
+      showToast(res.message || (res.isFavorited ? `"${game.name}" adicionado aos favoritos!` : `"${game.name}" removido dos favoritos.`));
+      // Recalibra recomendações imediatamente com os novos gostos
+      recommendationsHook.refetch();
+    } else {
+      showToast(res.error || 'Erro ao favoritar jogo', 'error');
+    }
+  };
+
   const handleSaveAlert = async (game, targetPrice) => {
     const res = await alertsHook.addOrUpdateAlert(game._id, targetPrice);
     if (res.success) {
       showToast(`Alerta para "${game.name}" configurado para R$ ${targetPrice.toFixed(2)}!`);
       setModalState({ isOpen: false, game: null, alert: null });
-      // Atualiza também as recomendações caso novas tags tenham entrado
       recommendationsHook.refetch();
     } else {
       showToast(res.error || 'Falha ao salvar alerta', 'error');
@@ -91,7 +103,7 @@ export function App() {
   const handleRemoveAlert = async (alertId) => {
     const res = await alertsHook.removeAlert(alertId);
     if (res.success) {
-      showToast('Jogo removido da Wishlist');
+      showToast('Alerta de preço removido');
       recommendationsHook.refetch();
     } else {
       showToast(res.error, 'error');
@@ -132,15 +144,19 @@ export function App() {
             query={gamesHook.query}
             setQuery={gamesHook.setQuery}
             alertsHook={alertsHook}
+            favoritesHook={favoritesHook}
             onOpenAlertModal={handleOpenAlertModal}
+            onToggleFavorite={handleToggleFavorite}
           />
         )}
 
         {activeTab === 'wishlist' && (
           <WishlistPage
             alerts={alertsHook.alerts}
-            loading={alertsHook.loading}
-            onRemove={handleRemoveAlert}
+            favorites={favoritesHook.favorites}
+            loading={alertsHook.loading || favoritesHook.loading}
+            onRemoveAlert={handleRemoveAlert}
+            onToggleFavorite={handleToggleFavorite}
             onOpenAlertModal={handleOpenAlertModal}
             onTriggerCheck={handleSimulateCronCheck}
             actionLoading={alertsHook.actionLoading}
@@ -152,6 +168,9 @@ export function App() {
             recommendations={recommendationsHook.recommendations}
             profileSummary={recommendationsHook.profileSummary}
             loading={recommendationsHook.loading}
+            favoritesHook={favoritesHook}
+            alertsHook={alertsHook}
+            onToggleFavorite={handleToggleFavorite}
             onOpenAlertModal={handleOpenAlertModal}
           />
         )}
