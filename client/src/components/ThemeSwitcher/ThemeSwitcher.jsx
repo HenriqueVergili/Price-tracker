@@ -49,19 +49,15 @@ export function ThemeSwitcher({ currentTheme, onSelectTheme }) {
       <button
         onClick={() => setIsOpen(!isOpen)}
         title="Alternar Estilo Visual do Site"
-        className={`p-3 rounded-l-2xl shadow-2xl backdrop-blur-md transition-all flex flex-col items-center gap-1 border-y border-l ${
+        className={`w-14 h-14 rounded-l-2xl shadow-2xl backdrop-blur-md transition-all flex flex-col items-center justify-center gap-1 border-y border-l cursor-pointer ${
           isOpen
             ? 'bg-indigo-600 text-white border-indigo-400 translate-x-0'
             : 'bg-slate-900/90 text-indigo-400 hover:text-white border-slate-700 hover:bg-slate-800'
         }`}
       >
         <Palette className="w-5 h-5 animate-pulse" />
-        <span className="text-[9px] font-black uppercase tracking-wider flex flex-col items-center leading-none gap-0.5 hidden sm:flex">
-          <span>T</span>
-          <span>E</span>
-          <span>M</span>
-          <span>A</span>
-          <span>S</span>
+        <span className="text-[9px] font-bold uppercase tracking-wider leading-none">
+          TEMAS
         </span>
       </button>
 
