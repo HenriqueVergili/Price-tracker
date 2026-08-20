@@ -51,41 +51,44 @@ export function GameCard({
           </div>
         )}
 
-        {/* Affinity Score (for recommendation tab) */}
-        {showScore && game.affinityScore !== undefined && (
-          <div className="absolute top-3 right-3 flex items-center gap-1 bg-indigo-950/90 backdrop-blur-md px-2.5 py-1 rounded-lg border border-cyan-500/40 text-cyan-300 text-xs font-bold shadow-lg">
-            <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
-            Score: {game.affinityScore}
+        {/* Top Right Container: Affinity Score + Vertical Action Buttons */}
+        <div className="absolute top-3 right-3 flex flex-col items-end gap-2 z-10">
+          {/* Affinity Score Badge (Recommendations tab) */}
+          {showScore && game.affinityScore !== undefined && (
+            <div className="flex items-center gap-1 bg-indigo-950/90 backdrop-blur-md px-2.5 py-1 rounded-lg border border-cyan-500/40 text-cyan-300 text-xs font-bold shadow-lg">
+              <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+              Score: {game.affinityScore}
+            </div>
+          )}
+
+          {/* Action Buttons: Favorite (Heart) & Price Alert (Bell) */}
+          <div className="flex items-center gap-1.5">
+            {/* 1-Click Favorite Button (Feeds Recommendations) */}
+            <button
+              onClick={() => onFavoriteClick && onFavoriteClick(game)}
+              title={isFavorited ? "Remover dos Favoritos" : "Favoritar Jogo (Alimenta Recomendações)"}
+              className={`p-2 rounded-xl backdrop-blur-md transition-all shadow-md ${
+                isFavorited
+                  ? 'bg-rose-600 text-white shadow-rose-600/30 ring-2 ring-rose-400'
+                  : 'bg-slate-900/80 text-slate-400 hover:text-rose-400 hover:bg-slate-800'
+              }`}
+            >
+              <Heart className={`w-4 h-4 ${isFavorited ? 'fill-white' : ''}`} />
+            </button>
+
+            {/* Price Alert Button (Opens Modal) */}
+            <button
+              onClick={() => onOpenAlertModal && onOpenAlertModal(game, alert)}
+              title={alert ? `Alerta ativo: R$ ${alert.targetPrice.toFixed(2)}` : "Criar Alerta de Preço por E-mail"}
+              className={`p-2 rounded-xl backdrop-blur-md transition-all shadow-md ${
+                alert
+                  ? 'bg-amber-500 text-slate-950 shadow-amber-500/30 ring-2 ring-amber-300 font-bold'
+                  : 'bg-slate-900/80 text-slate-400 hover:text-amber-400 hover:bg-slate-800'
+              }`}
+            >
+              <Bell className={`w-4 h-4 ${alert ? 'fill-slate-950' : ''}`} />
+            </button>
           </div>
-        )}
-
-        {/* Top Right Action Buttons: Favorite (Heart) & Price Alert (Bell) */}
-        <div className="absolute top-3 right-3 flex items-center gap-1.5 z-10">
-          {/* 1-Click Favorite Button (Feeds Recommendations) */}
-          <button
-            onClick={() => onFavoriteClick && onFavoriteClick(game)}
-            title={isFavorited ? "Remover dos Favoritos" : "Favoritar Jogo (Alimenta Recomendações)"}
-            className={`p-2 rounded-xl backdrop-blur-md transition-all shadow-md ${
-              isFavorited
-                ? 'bg-rose-600 text-white shadow-rose-600/30 ring-2 ring-rose-400'
-                : 'bg-slate-900/80 text-slate-400 hover:text-rose-400 hover:bg-slate-800'
-            }`}
-          >
-            <Heart className={`w-4 h-4 ${isFavorited ? 'fill-white' : ''}`} />
-          </button>
-
-          {/* Price Alert Button (Opens Modal) */}
-          <button
-            onClick={() => onOpenAlertModal && onOpenAlertModal(game, alert)}
-            title={alert ? `Alerta ativo: R$ ${alert.targetPrice.toFixed(2)}` : "Criar Alerta de Preço por E-mail"}
-            className={`p-2 rounded-xl backdrop-blur-md transition-all shadow-md ${
-              alert
-                ? 'bg-amber-500 text-slate-950 shadow-amber-500/30 ring-2 ring-amber-300 font-bold'
-                : 'bg-slate-900/80 text-slate-400 hover:text-amber-400 hover:bg-slate-800'
-            }`}
-          >
-            <Bell className={`w-4 h-4 ${alert ? 'fill-slate-950' : ''}`} />
-          </button>
         </div>
       </div>
 
@@ -163,15 +166,6 @@ export function GameCard({
                 R$ {alert.targetPrice.toFixed(2)}
               </span>
             </div>
-          )}
-
-          {showScore && (
-            <button
-              onClick={() => onOpenAlertModal(game)}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-semibold shadow transition"
-            >
-              <Heart className="w-3.5 h-3.5" /> Favoritar
-            </button>
           )}
         </div>
 
