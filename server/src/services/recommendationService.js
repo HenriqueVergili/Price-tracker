@@ -152,7 +152,7 @@ export class RecommendationService {
     }
 
     // 4. Ranqueia todos os candidatos por pontuação de afinidade
-    const scoredGames = candidateGames
+    let scoredGames = candidateGames
       .map((game) => {
         const { score, matchReasons } = this.calculateGameAffinityScore(
           game,
@@ -169,9 +169,46 @@ export class RecommendationService {
       .sort((a, b) => b.affinityScore - a.affinityScore)
       .slice(0, limit);
 
+    // Se ainda não tiver recomendações suficientes, busca mais jogos com base no gênero principal
+    if (scoredGames.length < 4) {
+      try {
+        const { RawgService } = await import('./rawgService.js');
+        const primarySearch = topGenreSlugs[0] || topTagSlugs[0] || 'action';
+        const rawgResults = await RawgService.searchGames(primarySearch, 1, 20);
+        const newDbGames = rawgResults.results || [];
+
+        const freshScored = newDbGames
+          .filter((g) => !knownGameIds.some((kId) => kId.toString() === (g._id || '').toString()))
+          .map((game) => {
+            const { score, matchReasons } = this.calculateGameAffinityScore(
+              game,
+              tagWeights,
+              genreWeights
+            );
+            return {
+              ...game,
+              affinityScore: score > 0 ? score : (game.rating || 4.0),
+              matchReasons,
+            };
+          })
+          .sort((a, b) => b.affinityScore - a.affinityScore);
+
+        // Mescla sem duplicatas
+        const existingIds = new Set(scoredGames.map((g) => g._id?.toString()));
+        for (const fg of freshScored) {
+          if (!existingIds.has(fg._id?.toString()) && scoredGames.length < limit) {
+            scoredGames.push(fg);
+            existingIds.add(fg._id?.toString());
+          }
+        }
+      } catch (err) {
+        console.warn('[Recommendation Fallback Error]', err.message);
+      }
+    }
+
     return {
       profileSummary: {
-        totalFavorites: favoritedGames.length,
+        totalFavorites: userGames.length,
         topGenres: sortedGenres.slice(0, 4),
         topTags: sortedTags.slice(0, 6),
       },
