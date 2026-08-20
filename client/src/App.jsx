@@ -7,6 +7,8 @@ import { useRecommendations } from './hooks/useRecommendations';
 import { Header } from './components/common/Header';
 import { PriceAlertModal } from './components/PriceAlertModal/PriceAlertModal';
 import { LoginModal } from './components/LoginModal/LoginModal';
+import { ThemeSwitcher } from './components/ThemeSwitcher/ThemeSwitcher';
+import { ThemeBanner } from './components/ThemeSwitcher/ThemeBanner';
 import { HomePage } from './pages/HomePage';
 import { WishlistPage } from './pages/WishlistPage';
 import { RecommendationsPage } from './pages/RecommendationsPage';
@@ -15,9 +17,23 @@ import { CheckCircle2, AlertCircle } from 'lucide-react';
 export function App() {
   const [activeTab, setActiveTab] = useState('explore');
   const [currentUser, setCurrentUser] = useState(null);
+  const [currentTheme, setCurrentTheme] = useState(() => {
+    return localStorage.getItem('price_tracker_theme') || 'default';
+  });
   const [modalState, setModalState] = useState({ isOpen: false, game: null, alert: null });
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [toast, setToast] = useState(null);
+
+  // Aplica o tema selecionado no elemento HTML raiz
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', currentTheme);
+    localStorage.setItem('price_tracker_theme', currentTheme);
+  }, [currentTheme]);
+
+  const handleSelectTheme = (themeId) => {
+    setCurrentTheme(themeId);
+    showToast(`Tema alterado com sucesso!`);
+  };
 
   // Carrega usuário salvo no localStorage ou recorre ao padrão
   useEffect(() => {
@@ -136,6 +152,9 @@ export function App() {
 
       {/* Main Content Area */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        {/* Retro In-game HUD Banner */}
+        <ThemeBanner currentTheme={currentTheme} />
+
         {activeTab === 'explore' && (
           <HomePage
             games={gamesHook.games}
@@ -175,6 +194,12 @@ export function App() {
           />
         )}
       </main>
+
+      {/* Floating Theme Switcher Widget */}
+      <ThemeSwitcher
+        currentTheme={currentTheme}
+        onSelectTheme={handleSelectTheme}
+      />
 
       {/* Price Alert Config Modal */}
       <PriceAlertModal
