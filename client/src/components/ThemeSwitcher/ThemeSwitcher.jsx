@@ -22,12 +22,12 @@ export const THEMES = [
   },
   {
     id: 'rdr2',
-    name: 'RDR2 Vintage Map',
+    name: 'RDR2 Outlaw Blood Red',
     game: 'Red Dead Redemption 2',
     icon: Map,
-    badgeColor: 'bg-[#8f261d] text-[#f4ebd9] border-[#382c21]',
-    borderColor: 'border-[#8f261d]',
-    description: 'Estilo mapa topográfico do velho oeste em papel envelhecido.',
+    badgeColor: 'bg-[#ba1c24] text-white border-[#000000]',
+    borderColor: 'border-[#ba1c24]',
+    description: 'Fundo vermelho carmim icônico, tipografia de carimbo e molduras do Velho Oeste.',
   },
   {
     id: 're1',

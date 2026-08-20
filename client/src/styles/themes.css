@@ -1,45 +1,42 @@
 /* =========================================================
-   THEMES STYLESHEET (CS 1.6 / RDR2 / RESIDENT EVIL 1)
+   IMMERSIVE GAMING THEMES STYLESHEET (CS 1.6 / RDR2 / RE1)
    ========================================================= */
 
-/* ---------------------------------------------------------
-   1. COUNTER-STRIKE 1.6 VGUI THEME
-   --------------------------------------------------------- */
-[data-theme="cs16"] {
-  --cs-bg: #4a5342;
-  --cs-bg-dark: #373e31;
-  --cs-panel: #4a5342;
-  --cs-border-light: #6a765f;
-  --cs-border-dark: #232820;
-  --cs-yellow: #f5c22b;
-  --cs-text: #d8decb;
-  --cs-text-dim: #9aa58c;
-  --cs-input: #262c21;
-
-  background-color: #373e31 !important;
-  color: var(--cs-text) !important;
-  font-family: 'Tahoma', 'Verdana', 'Segoe UI', sans-serif !important;
-}
-
+/* =========================================================
+   1. COUNTER-STRIKE 1.6 (CLASSIC VGUI 2003 ENGINE)
+   ========================================================= */
+html[data-theme="cs16"],
+[data-theme="cs16"],
+[data-theme="cs16"].min-h-screen,
 [data-theme="cs16"] body {
   background-color: #373e31 !important;
+  background-image: 
+    radial-gradient(rgba(106, 118, 95, 0.15) 1px, transparent 1px) !important;
+  background-size: 8px 8px !important;
   color: #d8decb !important;
-  font-family: 'Tahoma', 'Verdana', 'Segoe UI', sans-serif !important;
+  font-family: 'Share Tech Mono', 'Tahoma', 'Verdana', monospace !important;
 }
 
-/* CS 1.6 Panels and Cards (Bevel 3D Effect) */
-[data-theme="cs16"] .glass-panel,
-[data-theme="cs16"] header {
+[data-theme="cs16"] .min-h-screen,
+[data-theme="cs16"] main,
+[data-theme="cs16"] .bg-slate-950 {
+  background-color: #373e31 !important;
+}
+
+/* Header & Panels */
+[data-theme="cs16"] header,
+[data-theme="cs16"] .glass-panel {
   background-color: #4a5342 !important;
   backdrop-filter: none !important;
-  border: 2px solid !important;
+  border: 3px solid !important;
   border-color: #6a765f #232820 #232820 #6a765f !important;
   border-radius: 2px !important;
-  box-shadow: none !important;
+  box-shadow: inset 1px 1px 0px #829074, 2px 2px 0px rgba(0, 0, 0, 0.5) !important;
 }
 
+/* Cards */
 [data-theme="cs16"] .glass-card {
-  background-color: #444c3c !important;
+  background-color: #434c3c !important;
   backdrop-filter: none !important;
   border: 2px solid !important;
   border-color: #6a765f #232820 #232820 #6a765f !important;
@@ -50,224 +47,304 @@
 
 [data-theme="cs16"] .glass-card:hover {
   border-color: #f5c22b #232820 #232820 #f5c22b !important;
+  box-shadow: 0 0 10px rgba(245, 194, 43, 0.3) !important;
   transform: none !important;
 }
 
-/* CS 1.6 Buttons */
-[data-theme="cs16"] button {
-  border-radius: 2px !important;
-  font-family: 'Tahoma', 'Verdana', sans-serif !important;
-  letter-spacing: 0.5px !important;
-}
-
-[data-theme="cs16"] .bg-indigo-600,
-[data-theme="cs16"] .bg-gradient-to-r {
-  background: #4a5342 !important;
-  border: 2px solid !important;
-  border-color: #79866c #232820 #232820 #79866c !important;
-  color: #f5c22b !important;
-  text-shadow: 1px 1px 0px #000 !important;
-}
-
-[data-theme="cs16"] button:active {
-  border-color: #232820 #79866c #79866c #232820 !important;
-  padding-top: 1px !important;
-}
-
-/* CS 1.6 Inputs */
-[data-theme="cs16"] input {
-  background-color: #262c21 !important;
-  border: 2px solid !important;
-  border-color: #1a1e16 #5b6552 #5b6552 #1a1e16 !important;
-  color: #e5ecd6 !important;
-  border-radius: 0px !important;
-  font-family: 'Tahoma', monospace !important;
-}
-
-/* CS 1.6 Accent Text */
+/* Typography */
 [data-theme="cs16"] h1,
 [data-theme="cs16"] h2,
 [data-theme="cs16"] h3 {
   color: #f5c22b !important;
-  font-family: 'Tahoma', 'Trebuchet MS', sans-serif !important;
-  font-weight: bold !important;
+  font-family: 'Share Tech Mono', 'Tahoma', monospace !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1px !important;
 }
 
-/* ---------------------------------------------------------
-   2. RED DEAD REDEMPTION 2 VINTAGE MAP THEME
-   --------------------------------------------------------- */
-[data-theme="rdr2"] {
-  --rdr-bg: #e6d5b8;
-  --rdr-paper: #f4ebd9;
-  --rdr-ink: #1f1914;
-  --rdr-red: #8f261d;
-  --rdr-gold: #c29236;
-  --rdr-border: #382c21;
-
-  background-color: #e6d5b8 !important;
-  color: #1f1914 !important;
-  font-family: 'Georgia', 'Playfair Display', 'Times New Roman', serif !important;
+[data-theme="cs16"] p,
+[data-theme="cs16"] span {
+  color: #d8decb !important;
 }
 
+[data-theme="cs16"] .text-emerald-400 {
+  color: #72db35 !important;
+}
+
+/* Buttons */
+[data-theme="cs16"] button {
+  border-radius: 2px !important;
+  font-family: 'Share Tech Mono', 'Tahoma', monospace !important;
+}
+
+[data-theme="cs16"] .bg-indigo-600,
+[data-theme="cs16"] .bg-gradient-to-r,
+[data-theme="cs16"] nav button.bg-indigo-600 {
+  background: #4a5342 !important;
+  border: 2px solid !important;
+  border-color: #79866c #232820 #232820 #79866c !important;
+  color: #f5c22b !important;
+  box-shadow: inset 1px 1px 0px #8b997e !important;
+  text-shadow: 1px 1px 0px #000 !important;
+}
+
+[data-theme="cs16"] nav {
+  background-color: #2b3127 !important;
+  border: 2px solid #232820 !important;
+  border-radius: 2px !important;
+}
+
+[data-theme="cs16"] button:active {
+  border-color: #232820 #79866c #79866c #232820 !important;
+  box-shadow: inset 1px 1px 2px #151813 !important;
+}
+
+/* Inputs & Search */
+[data-theme="cs16"] input {
+  background-color: #262c21 !important;
+  border: 2px solid !important;
+  border-color: #1a1e16 #5b6552 #5b6552 #1a1e16 !important;
+  color: #f5c22b !important;
+  border-radius: 0px !important;
+  font-family: 'Share Tech Mono', monospace !important;
+}
+
+/* Tags & Chips */
+[data-theme="cs16"] .bg-indigo-950\/60,
+[data-theme="cs16"] .bg-cyan-950\/40,
+[data-theme="cs16"] .bg-slate-900\/80 {
+  background-color: #2e3529 !important;
+  border: 1px solid #5b6552 !important;
+  color: #d8decb !important;
+  border-radius: 2px !important;
+}
+
+
+/* =========================================================
+   2. RED DEAD REDEMPTION 2 (ICONIC BLOOD RED & OUTLAW THEME)
+   ========================================================= */
+html[data-theme="rdr2"],
+[data-theme="rdr2"],
+[data-theme="rdr2"].min-h-screen,
 [data-theme="rdr2"] body {
-  background-color: #e6d5b8 !important;
+  background-color: #93131a !important;
   background-image: 
-    radial-gradient(#382c21 0.75px, transparent 0.75px),
-    radial-gradient(#382c21 0.75px, #e6d5b8 0.75px) !important;
-  background-size: 30px 30px !important;
-  background-position: 0 0, 15px 15px !important;
-  color: #1f1914 !important;
-  font-family: 'Georgia', 'Playfair Display', serif !important;
+    radial-gradient(ellipse at center, #ba1c24 0%, #780d13 60%, #460509 100%) !important;
+  background-attachment: fixed !important;
+  color: #ffffff !important;
+  font-family: 'Rye', 'Alfa Slab One', 'Georgia', serif !important;
 }
 
-/* RDR2 Paper Panels and Cards */
-[data-theme="rdr2"] .glass-panel,
-[data-theme="rdr2"] header {
-  background-color: #f4ebd9 !important;
+[data-theme="rdr2"] .min-h-screen,
+[data-theme="rdr2"] main,
+[data-theme="rdr2"] .bg-slate-950 {
+  background: transparent !important;
+}
+
+/* Header & Panels (Dark Charcoal Box with Red Outline) */
+[data-theme="rdr2"] header,
+[data-theme="rdr2"] .glass-panel {
+  background: #0d0708 !important;
   backdrop-filter: none !important;
-  border: 2px solid #382c21 !important;
-  border-radius: 4px !important;
-  box-shadow: 4px 4px 0px #382c21 !important;
-  color: #1f1914 !important;
+  border: 3px solid #000000 !important;
+  outline: 2px solid #e52421 !important;
+  border-radius: 0px !important;
+  box-shadow: 6px 6px 0px #000000, 0 10px 30px rgba(0,0,0,0.8) !important;
 }
 
+/* Cards (Red Dead Wanted Card Style) */
 [data-theme="rdr2"] .glass-card {
-  background-color: #f8f2e6 !important;
+  background: #120708 !important;
   backdrop-filter: none !important;
-  border: 2px solid #382c21 !important;
-  border-radius: 4px !important;
-  box-shadow: 4px 4px 0px #382c21 !important;
-  color: #1f1914 !important;
+  border: 3px solid #000000 !important;
+  outline: 1px solid #d41f26 !important;
+  border-radius: 0px !important;
+  box-shadow: 5px 5px 0px #000000 !important;
   transform: none !important;
 }
 
 [data-theme="rdr2"] .glass-card:hover {
-  border-color: #8f261d !important;
-  box-shadow: 6px 6px 0px #8f261d !important;
+  outline: 3px solid #ffffff !important;
+  box-shadow: 8px 8px 0px #000000 !important;
   transform: translateY(-2px) !important;
 }
 
-/* RDR2 Typography */
+/* RDR2 Iconic Typography */
 [data-theme="rdr2"] h1,
 [data-theme="rdr2"] h2,
 [data-theme="rdr2"] h3 {
-  color: #1f1914 !important;
-  font-family: 'Georgia', 'Times New Roman', serif !important;
+  color: #ffffff !important;
+  font-family: 'Alfa Slab One', 'Rye', Impact, serif !important;
   text-transform: uppercase !important;
-  letter-spacing: 1.5px !important;
+  letter-spacing: 2px !important;
+  text-shadow: 3px 3px 0px #000000, -1px -1px 0px #000000, 1px -1px 0px #000000, -1px 1px 0px #000000 !important;
 }
 
-[data-theme="rdr2"] p,
-[data-theme="rdr2"] span {
-  color: #382c21 !important;
+[data-theme="rdr2"] .text-indigo-400 {
+  color: #ff333a !important;
+  text-shadow: 2px 2px 0px #000 !important;
 }
 
-/* RDR2 Buttons (Vintage Stamp & Leather Red) */
-[data-theme="rdr2"] .bg-indigo-600,
-[data-theme="rdr2"] .bg-gradient-to-r {
-  background: #8f261d !important;
-  color: #f4ebd9 !important;
-  border: 2px solid #382c21 !important;
-  border-radius: 4px !important;
-  box-shadow: 2px 2px 0px #382c21 !important;
-  text-transform: uppercase !important;
-  font-weight: bold !important;
+[data-theme="rdr2"] .text-emerald-400 {
+  color: #ffd152 !important;
+  font-weight: 900 !important;
+  text-shadow: 1px 1px 0px #000 !important;
 }
 
-[data-theme="rdr2"] input {
-  background-color: #fbf7ee !important;
-  border: 2px solid #382c21 !important;
-  color: #1f1914 !important;
-  border-radius: 4px !important;
+[data-theme="rdr2"] p {
+  color: #f7e6e7 !important;
   font-family: 'Georgia', serif !important;
 }
 
+/* RDR2 Navigation & Buttons */
+[data-theme="rdr2"] nav {
+  background-color: #000000 !important;
+  border: 2px solid #e52421 !important;
+  border-radius: 0px !important;
+}
+
+[data-theme="rdr2"] button {
+  border-radius: 0px !important;
+  font-family: 'Alfa Slab One', 'Georgia', serif !important;
+  letter-spacing: 1px !important;
+  text-transform: uppercase !important;
+}
+
+[data-theme="rdr2"] .bg-indigo-600,
+[data-theme="rdr2"] .bg-gradient-to-r {
+  background: #e52421 !important;
+  color: #ffffff !important;
+  border: 2px solid #000000 !important;
+  box-shadow: 3px 3px 0px #000000 !important;
+  text-shadow: 2px 2px 0px #000000 !important;
+}
+
+[data-theme="rdr2"] .bg-indigo-600:hover,
+[data-theme="rdr2"] .bg-gradient-to-r:hover {
+  background: #ff3835 !important;
+}
+
+/* Inputs */
+[data-theme="rdr2"] input {
+  background-color: #0d0708 !important;
+  border: 2px solid #e52421 !important;
+  color: #ffffff !important;
+  border-radius: 0px !important;
+  font-family: 'Georgia', serif !important;
+  box-shadow: inset 2px 2px 4px rgba(0,0,0,0.8) !important;
+}
+
 [data-theme="rdr2"] input::placeholder {
-  color: #7b6957 !important;
+  color: #a88285 !important;
 }
 
-/* ---------------------------------------------------------
-   3. RESIDENT EVIL 1 INVENTORY THEME
-   --------------------------------------------------------- */
-[data-theme="re1"] {
-  --re-bg: #05070a;
-  --re-metal: #191c22;
-  --re-border: #4f5866;
-  --re-gold: #c7a75c;
-  --re-ecg-green: #38ef7d;
-  --re-text: #e6ebf2;
-
-  background-color: #05070a !important;
-  color: #e6ebf2 !important;
-  font-family: 'Courier New', 'Lucida Console', monospace !important;
+/* Tags & Chips */
+[data-theme="rdr2"] .bg-indigo-950\/60,
+[data-theme="rdr2"] .bg-cyan-950\/40,
+[data-theme="rdr2"] .bg-slate-900\/80 {
+  background-color: #24080b !important;
+  border: 1px solid #e52421 !important;
+  color: #ffffff !important;
+  border-radius: 0px !important;
 }
 
+
+/* =========================================================
+   3. RESIDENT EVIL 1 (SURVIVAL HORROR & SPENCER MANSION)
+   ========================================================= */
+html[data-theme="re1"],
+[data-theme="re1"],
+[data-theme="re1"].min-h-screen,
 [data-theme="re1"] body {
-  background-color: #05070a !important;
+  background-color: #030406 !important;
   background-image: 
-    linear-gradient(rgba(18, 22, 28, 0.9) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(18, 22, 28, 0.9) 1px, #05070a 1px) !important;
-  background-size: 24px 24px !important;
+    linear-gradient(rgba(26, 31, 40, 0.4) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26, 31, 40, 0.4) 1px, #030406 1px) !important;
+  background-size: 20px 20px !important;
   color: #e6ebf2 !important;
-  font-family: 'Courier New', 'Lucida Console', monospace !important;
+  font-family: 'Special Elite', 'Courier Prime', monospace !important;
+}
+
+[data-theme="re1"] .min-h-screen,
+[data-theme="re1"] main,
+[data-theme="re1"] .bg-slate-950 {
+  background: #030406 !important;
 }
 
 /* RE1 Metallic Inventory Frames */
-[data-theme="re1"] .glass-panel,
-[data-theme="re1"] header {
-  background: linear-gradient(180deg, #1f232b 0%, #111317 100%) !important;
-  border: 2px solid #5a6475 !important;
+[data-theme="re1"] header,
+[data-theme="re1"] .glass-panel {
+  background: linear-gradient(180deg, #1c2027 0%, #0d0f13 100%) !important;
+  border: 3px solid #5a6475 !important;
   border-radius: 0px !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.2), 0 8px 24px rgba(0,0,0,0.8) !important;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,0.2), 0 10px 30px rgba(0,0,0,0.9) !important;
+  outline: 1px solid #11141a !important;
 }
 
+/* Cards (Inventory Slots) */
 [data-theme="re1"] .glass-card {
-  background: #0f1115 !important;
-  border: 2px solid #3c4350 !important;
+  background: #0a0c10 !important;
+  border: 2px solid #4a5363 !important;
   border-radius: 0px !important;
-  box-shadow: inset 0 0 10px #000000, 0 4px 10px rgba(0,0,0,0.6) !important;
+  box-shadow: inset 0 0 15px #000000, 0 4px 12px rgba(0,0,0,0.8) !important;
   position: relative;
 }
 
 [data-theme="re1"] .glass-card:hover {
   border-color: #38ef7d !important;
-  box-shadow: 0 0 12px rgba(56, 239, 125, 0.4), inset 0 0 12px rgba(56, 239, 125, 0.1) !important;
+  box-shadow: 0 0 15px rgba(56, 239, 125, 0.4), inset 0 0 15px rgba(56, 239, 125, 0.1) !important;
 }
 
-/* RE1 Typography & Heartbeat Glow */
+/* RE1 Typography */
 [data-theme="re1"] h1,
 [data-theme="re1"] h2,
 [data-theme="re1"] h3 {
   color: #c7a75c !important;
-  font-family: 'Courier New', monospace !important;
+  font-family: 'Special Elite', monospace !important;
   letter-spacing: 2px !important;
   text-transform: uppercase !important;
-  text-shadow: 0 0 8px rgba(199, 167, 92, 0.5) !important;
+  text-shadow: 0 0 10px rgba(199, 167, 92, 0.6) !important;
 }
 
 [data-theme="re1"] .text-emerald-400 {
   color: #38ef7d !important;
-  text-shadow: 0 0 8px rgba(56, 239, 125, 0.6) !important;
+  text-shadow: 0 0 10px rgba(56, 239, 125, 0.7) !important;
 }
 
-/* RE1 Buttons */
+[data-theme="re1"] p,
+[data-theme="re1"] span {
+  color: #cfd8e3 !important;
+  font-family: 'Special Elite', monospace !important;
+}
+
+/* RE1 Buttons (Metallic Typewriter Keys) */
+[data-theme="re1"] button {
+  border-radius: 0px !important;
+  font-family: 'Special Elite', monospace !important;
+}
+
+[data-theme="re1"] nav {
+  background-color: #080a0d !important;
+  border: 2px solid #5a6475 !important;
+  border-radius: 0px !important;
+}
+
 [data-theme="re1"] .bg-indigo-600,
 [data-theme="re1"] .bg-gradient-to-r {
   background: linear-gradient(180deg, #2b323d 0%, #15181f 100%) !important;
   border: 2px solid #c7a75c !important;
   color: #c7a75c !important;
-  border-radius: 0px !important;
   text-transform: uppercase !important;
-  letter-spacing: 1px !important;
-  box-shadow: 0 0 8px rgba(199, 167, 92, 0.3) !important;
+  letter-spacing: 1.5px !important;
+  box-shadow: 0 0 10px rgba(199, 167, 92, 0.3), inset 0 1px 0 rgba(255,255,255,0.1) !important;
 }
 
 [data-theme="re1"] input {
-  background-color: #080a0d !important;
+  background-color: #07080b !important;
   border: 2px solid #4f5866 !important;
   color: #38ef7d !important;
   border-radius: 0px !important;
-  font-family: 'Courier New', monospace !important;
+  font-family: 'Special Elite', monospace !important;
+  box-shadow: inset 0 0 8px rgba(0,0,0,0.9) !important;
 }
 
 /* ECG Heartbeat Line Animation for RE1 */

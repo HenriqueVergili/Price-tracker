@@ -26,21 +26,23 @@ export function ThemeBanner({ currentTheme }) {
 
   if (currentTheme === 'rdr2') {
     return (
-      <div className="mb-6 bg-[#f4ebd9] border-2 border-[#382c21] p-3 shadow-[4px_4px_0px_#382c21] flex items-center justify-between text-[#1f1914] select-none font-serif">
+      <div className="mb-6 bg-[#000000] border-3 border-[#e52421] p-3 shadow-[6px_6px_0px_#000000] flex items-center justify-between text-white select-none">
         <div className="flex items-center gap-3">
-          <Map className="w-5 h-5 text-[#8f261d]" />
+          <div className="px-2 py-0.5 bg-[#e52421] text-black font-black text-xs uppercase tracking-tighter" style={{ fontFamily: "'Alfa Slab One', sans-serif" }}>
+            OUTLAW
+          </div>
           <div>
-            <span className="font-bold text-sm tracking-widest uppercase block text-[#8f261d]">
-              ★ Valentine General Store & Trading Ledger ★
+            <span className="font-bold text-sm tracking-widest uppercase block text-white" style={{ fontFamily: "'Alfa Slab One', sans-serif" }}>
+              RED DEAD II - PRICE LEDGER & BOUNTY HUNT
             </span>
-            <span className="text-[11px] text-[#5a4838] italic">
-              New Hanover County - Official Price Index & Cattle Exchange
+            <span className="text-[11px] text-[#f7a4a7]">
+              Van der Linde Gang ★ Frontier Economic Index
             </span>
           </div>
         </div>
-        <div className="hidden md:flex items-center gap-4 text-xs font-bold uppercase tracking-wider text-[#382c21]">
-          <span>Camp Funds: $1,899.00</span>
-          <span>Morale: High</span>
+        <div className="hidden md:flex items-center gap-4 text-xs font-bold uppercase tracking-wider text-[#ffd152]" style={{ fontFamily: "'Alfa Slab One', sans-serif" }}>
+          <span>WANTED: DEAD OR ALIVE</span>
+          <span>CAMP LEDGER: $1,899.00</span>
         </div>
       </div>
     );
