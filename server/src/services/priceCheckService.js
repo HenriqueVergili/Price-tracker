@@ -53,6 +53,7 @@ export class PriceCheckService {
             currentPrice: updatedPrice,
             targetPrice: targetPrice,
             gameImage: game.backgroundImage,
+            steamUrl: game.steamUrl,
           });
 
           // Atualiza status do alerta

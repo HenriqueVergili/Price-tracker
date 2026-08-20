@@ -12,6 +12,10 @@ export const UserAPI = {
     const res = await api.get('/users/default');
     return res.data.data;
   },
+  loginOrCreate: async (email, name) => {
+    const res = await api.post('/users', { email, name });
+    return res.data.data;
+  },
 };
 
 export const GamesAPI = {

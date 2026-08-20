@@ -111,7 +111,7 @@ export class RecommendationService {
     const topTagSlugs = sortedTags.slice(0, 10).map((t) => t.slug);
 
     // 3. Busca candidatos no banco que tenham pelo menos uma das tags/gêneros favoritos
-    const candidateGames = await Game.find({
+    let candidateGames = await Game.find({
       _id: { $nin: favoritedGameIds },
       $or: [
         { 'genres.slug': { $in: topGenreSlugs } },
@@ -119,7 +119,30 @@ export class RecommendationService {
       ],
     }).lean();
 
-    // 4. Ranqueia todos os candidatos
+    // Se houver poucos candidatos no banco, busca novos títulos similares na RAWG
+    if (candidateGames.length < limit) {
+      try {
+        const { RawgService } = await import('./rawgService.js');
+        const rawgSearchQuery = topGenreSlugs[0] || topTagSlugs[0] || '';
+        if (rawgSearchQuery) {
+          const rawgResults = await RawgService.searchGames(rawgSearchQuery, 1, 20);
+          const rawgGames = rawgResults.results || [];
+          
+          // Re-consulta o banco para incluir os novos jogos inseridos
+          candidateGames = await Game.find({
+            _id: { $nin: favoritedGameIds },
+            $or: [
+              { 'genres.slug': { $in: topGenreSlugs } },
+              { 'tags.slug': { $in: topTagSlugs } },
+            ],
+          }).lean();
+        }
+      } catch (err) {
+        console.warn('[Recommendation Service] Aviso ao buscar novos títulos similares:', err.message);
+      }
+    }
+
+    // 4. Ranqueia todos os candidatos por pontuação de afinidade
     const scoredGames = candidateGames
       .map((game) => {
         const { score, matchReasons } = this.calculateGameAffinityScore(

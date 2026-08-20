@@ -5,6 +5,7 @@ import { usePriceAlerts } from './hooks/usePriceAlerts';
 import { useRecommendations } from './hooks/useRecommendations';
 import { Header } from './components/common/Header';
 import { PriceAlertModal } from './components/PriceAlertModal/PriceAlertModal';
+import { LoginModal } from './components/LoginModal/LoginModal';
 import { HomePage } from './pages/HomePage';
 import { WishlistPage } from './pages/WishlistPage';
 import { RecommendationsPage } from './pages/RecommendationsPage';
@@ -14,14 +15,47 @@ export function App() {
   const [activeTab, setActiveTab] = useState('explore');
   const [currentUser, setCurrentUser] = useState(null);
   const [modalState, setModalState] = useState({ isOpen: false, game: null, alert: null });
+  const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [toast, setToast] = useState(null);
 
-  // Carrega usuário de demonstração/sessão
+  // Carrega usuário salvo no localStorage ou recorre ao padrão
   useEffect(() => {
+    const saved = localStorage.getItem('price_tracker_user');
+    if (saved) {
+      try {
+        setCurrentUser(JSON.parse(saved));
+        return;
+      } catch {}
+    }
+
     UserAPI.getDefaultUser()
-      .then((user) => setCurrentUser(user))
+      .then((user) => {
+        setCurrentUser(user);
+        localStorage.setItem('price_tracker_user', JSON.stringify(user));
+      })
       .catch((err) => console.error('Erro ao carregar usuário:', err));
   }, []);
+
+  const handleLogin = async (email, name) => {
+    try {
+      const user = await UserAPI.loginOrCreate(email, name);
+      setCurrentUser(user);
+      localStorage.setItem('price_tracker_user', JSON.stringify(user));
+      showToast(`Bem-vindo, ${user.name}! Alertas serão enviados para ${user.email}.`);
+    } catch (err) {
+      showToast(err.response?.data?.message || 'Erro ao realizar login', 'error');
+      throw err;
+    }
+  };
+
+  const handleLogout = async () => {
+    localStorage.removeItem('price_tracker_user');
+    const defaultUser = await UserAPI.getDefaultUser();
+    setCurrentUser(defaultUser);
+    localStorage.setItem('price_tracker_user', JSON.stringify(defaultUser));
+    setIsLoginOpen(false);
+    showToast('Você saiu da sua conta.');
+  };
 
   // Custom Hooks
   const gamesHook = useGames();
@@ -85,6 +119,7 @@ export function App() {
         user={currentUser}
         onSimulateCheck={handleSimulateCronCheck}
         isChecking={alertsHook.actionLoading}
+        onOpenLoginModal={() => setIsLoginOpen(true)}
       />
 
       {/* Main Content Area */}
@@ -130,6 +165,15 @@ export function App() {
         onClose={() => setModalState({ isOpen: false, game: null, alert: null })}
         onSave={handleSaveAlert}
         loading={alertsHook.actionLoading}
+      />
+
+      {/* Login & Account Modal */}
+      <LoginModal
+        isOpen={isLoginOpen}
+        onClose={() => setIsLoginOpen(false)}
+        currentUser={currentUser}
+        onLogin={handleLogin}
+        onLogout={handleLogout}
       />
 
       {/* Notification Toast */}

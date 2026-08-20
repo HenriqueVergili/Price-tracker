@@ -1,7 +1,7 @@
 import React from 'react';
-import { Gamepad2, Heart, Sparkles, Bell, RefreshCw } from 'lucide-react';
+import { Gamepad2, Heart, Sparkles, RefreshCw, User, LogIn } from 'lucide-react';
 
-export function Header({ activeTab, setActiveTab, user, onSimulateCheck, isChecking }) {
+export function Header({ activeTab, setActiveTab, user, onSimulateCheck, isChecking, onOpenLoginModal }) {
   return (
     <header className="sticky top-0 z-40 glass-panel border-b border-slate-800/80 mb-8 px-6 py-4">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
@@ -14,7 +14,7 @@ export function Header({ activeTab, setActiveTab, user, onSimulateCheck, isCheck
             <h1 className="text-xl font-bold tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
               Price Tracker & Engine
             </h1>
-            <p className="text-xs text-slate-400">RAWG.io + Smart Recommendations</p>
+            <p className="text-xs text-slate-400">Steam Prices + RAWG.io + Smart Recommendations</p>
           </div>
         </div>
 
@@ -67,15 +67,24 @@ export function Header({ activeTab, setActiveTab, user, onSimulateCheck, isCheck
             {isChecking ? 'Checando...' : 'Disparar Cron Manual'}
           </button>
 
-          <div className="hidden sm:flex items-center gap-2 pl-3 border-l border-slate-800 text-xs text-slate-300">
-            <div className="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center font-bold text-indigo-400">
-              {user?.name?.[0] || 'U'}
+          {/* User Account / Login Button */}
+          <button
+            onClick={onOpenLoginModal}
+            className="flex items-center gap-2.5 pl-3 pr-2 py-1.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 transition group text-left cursor-pointer"
+            title="Gerenciar conta / Trocar de e-mail"
+          >
+            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-600 to-cyan-500 text-white flex items-center justify-center font-bold text-xs shadow-md">
+              {user?.name?.[0]?.toUpperCase() || <User className="w-4 h-4" />}
             </div>
-            <div className="leading-tight">
-              <span className="block font-medium">{user?.name || 'Gamer'}</span>
-              <span className="text-slate-500 text-[10px]">{user?.email}</span>
+            <div className="leading-tight hidden sm:block">
+              <span className="block font-semibold text-xs text-slate-200 group-hover:text-indigo-400 transition-colors">
+                {user?.name || 'Entrar'}
+              </span>
+              <span className="text-slate-500 text-[10px] block truncate max-w-[120px]">
+                {user?.email || 'Clique para login'}
+              </span>
             </div>
-          </div>
+          </button>
         </div>
       </div>
     </header>

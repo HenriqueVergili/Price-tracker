@@ -22,15 +22,24 @@ export class UserController {
   static async createUser(req, res, next) {
     try {
       const { name, email } = req.body;
-      if (!name || !email) {
-        return res.status(400).json({ success: false, message: 'Nome e E-mail são obrigatórios' });
+      if (!email || !email.trim()) {
+        return res.status(400).json({ success: false, message: 'O e-mail é obrigatório para login.' });
       }
 
-      let user = await User.findOne({ email });
+      const cleanEmail = email.toLowerCase().trim();
+      let user = await User.findOne({ email: cleanEmail });
+
       if (!user) {
-        user = await User.create({ name, email });
+        user = await User.create({
+          name: name?.trim() || cleanEmail.split('@')[0],
+          email: cleanEmail,
+        });
+      } else if (name && name.trim() && user.name !== name.trim()) {
+        user.name = name.trim();
+        await user.save();
       }
-      res.status(201).json({ success: true, data: user });
+
+      res.status(200).json({ success: true, data: user });
     } catch (error) {
       next(error);
     }
