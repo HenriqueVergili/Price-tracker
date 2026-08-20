@@ -1,19 +1,9 @@
 import { PriceAlert } from '../models/PriceAlert.js';
 import { Game } from '../models/Game.js';
 import { emailService } from './emailService.js';
+import { SteamService } from './steamService.js';
 
 export class PriceCheckService {
-  /**
-   * Simula a variação de preço de mercado de um jogo (ou consulta via API real se disponível)
-   */
-  static simulatePriceFluctuation(currentPrice) {
-    if (!currentPrice || currentPrice <= 0) return 49.99;
-    // Variação de até -15% a +5% no preço
-    const variationPercent = (Math.random() * 20 - 15) / 100;
-    const newPrice = Math.max(9.99, currentPrice * (1 + variationPercent));
-    return Number(newPrice.toFixed(2));
-  }
-
   /**
    * Executa a rotina de verificação de preços para todos os alertas ativos no sistema.
    */
@@ -36,11 +26,20 @@ export class PriceCheckService {
         const { user, game, targetPrice } = alert;
         if (!user || !game) continue;
 
-        // Atualiza preço do jogo (simulação de flutuação de mercado)
-        const updatedPrice = this.simulatePriceFluctuation(game.currentPrice);
-        game.currentPrice = updatedPrice;
-        game.lastPriceCheck = new Date();
-        await game.save();
+        // Consulta cotação oficial em tempo real na Steam
+        const steamData = await SteamService.getSteamPriceByName(game.name);
+        const updatedPrice = steamData ? steamData.currentPrice : game.currentPrice;
+
+        if (steamData) {
+          game.currentPrice = steamData.currentPrice;
+          game.initialPrice = steamData.initialPrice;
+          game.discountPercent = steamData.discountPercent;
+          game.steamAppId = steamData.steamAppId;
+          game.steamUrl = steamData.steamUrl;
+          game.isFree = steamData.isFree;
+          game.lastPriceCheck = new Date();
+          await game.save();
+        }
 
         // Checa se o preço atingiu ou ficou abaixo do alvo
         if (updatedPrice <= targetPrice && !alert.isTriggered) {

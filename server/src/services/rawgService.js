@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { ENV } from '../config/env.js';
 import { Game } from '../models/Game.js';
+import { SteamService } from './steamService.js';
 
 const RAWG_BASE_URL = 'https://api.rawg.io/api';
 
@@ -261,11 +262,13 @@ export class RawgService {
           params.ordering = '-added';
         }
 
-        const response = await axios.get(`${RAWG_BASE_URL}/games`, { params, timeout: 5000 });
+        const response = await axios.get(`${RAWG_BASE_URL}/games`, { params, timeout: 6000 });
         const results = response.data.results || [];
         const formattedGames = results.map(this.formatGameData);
 
-        const dbGames = await this.upsertGamesToDB(formattedGames);
+        // Enriquece os dados dos jogos com preços oficiais da Steam
+        const gamesWithPrices = await SteamService.enrichGamesWithSteamPrices(formattedGames);
+        const dbGames = await this.upsertGamesToDB(gamesWithPrices);
 
         return {
           count: response.data.count,
@@ -289,7 +292,8 @@ export class RawgService {
       );
     }
 
-    const dbGames = await this.upsertGamesToDB(filtered);
+    const fallbackWithPrices = await SteamService.enrichGamesWithSteamPrices(filtered);
+    const dbGames = await this.upsertGamesToDB(fallbackWithPrices);
 
     return {
       count: dbGames.length,
@@ -309,15 +313,17 @@ export class RawgService {
       if (hasValidKey) {
         const response = await axios.get(`${RAWG_BASE_URL}/games/${rawgId}`, {
           params: { key: ENV.RAWG_API_KEY },
-          timeout: 5000,
+          timeout: 6000,
         });
         const formatted = this.formatGameData(response.data);
-        return await Game.create(formatted);
+        const [enriched] = await SteamService.enrichGamesWithSteamPrices([formatted]);
+        return await Game.create(enriched);
       }
 
       const mock = MOCK_GAMES.find((g) => g.rawgId === Number(rawgId));
       if (mock) {
-        return await Game.create(mock);
+        const [enriched] = await SteamService.enrichGamesWithSteamPrices([mock]);
+        return await Game.create(enriched);
       }
 
       return null;

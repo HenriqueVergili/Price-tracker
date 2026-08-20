@@ -48,6 +48,26 @@ const gameSchema = new mongoose.Schema(
       type: Number,
       default: null,
     },
+    initialPrice: {
+      type: Number,
+      default: null,
+    },
+    discountPercent: {
+      type: Number,
+      default: 0,
+    },
+    steamAppId: {
+      type: Number,
+      default: null,
+    },
+    steamUrl: {
+      type: String,
+      default: null,
+    },
+    isFree: {
+      type: Boolean,
+      default: false,
+    },
     lastPriceCheck: {
       type: Date,
       default: null,

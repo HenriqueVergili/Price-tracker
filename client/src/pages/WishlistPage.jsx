@@ -1,5 +1,5 @@
 import React from 'react';
-import { Trash2, Bell, CheckCircle2, AlertTriangle, RefreshCw } from 'lucide-react';
+import { Trash2, Bell, CheckCircle2, AlertTriangle, RefreshCw, ExternalLink, Tag } from 'lucide-react';
 
 export function WishlistPage({
   alerts,
@@ -29,7 +29,7 @@ export function WishlistPage({
           className="flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white font-semibold text-sm rounded-xl shadow-lg transition"
         >
           <RefreshCw className={`w-4 h-4 ${actionLoading ? 'animate-spin' : ''}`} />
-          Verificar Preços Agora (Simular Cron)
+          Verificar Preços Agora (Steam Sync)
         </button>
       </div>
 
@@ -47,7 +47,8 @@ export function WishlistPage({
           {alerts.map((alert) => {
             const game = alert.game;
             if (!game) return null;
-            const targetMet = game.currentPrice <= alert.targetPrice;
+            const targetMet = (game.currentPrice || 0) <= alert.targetPrice;
+            const hasDiscount = game.discountPercent > 0;
 
             return (
               <div
@@ -94,19 +95,39 @@ export function WishlistPage({
 
                   {/* Body */}
                   <div className="p-5 space-y-3">
-                    <h3 className="font-bold text-lg text-white line-clamp-1">{game.name}</h3>
+                    <div className="flex items-start justify-between gap-2">
+                      <h3 className="font-bold text-lg text-white line-clamp-1">{game.name}</h3>
+                      {game.steamUrl && (
+                        <a
+                          href={game.steamUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title="Abrir na Steam"
+                          className="text-slate-500 hover:text-sky-400 p-0.5"
+                        >
+                          <ExternalLink className="w-4 h-4" />
+                        </a>
+                      )}
+                    </div>
 
                     <div className="grid grid-cols-2 gap-2 p-3 bg-slate-900/80 rounded-xl border border-slate-800">
                       <div>
-                        <span className="text-[10px] text-slate-400 uppercase font-semibold">
-                          Preço Atual
+                        <span className="text-[10px] text-slate-400 uppercase font-semibold block">
+                          Preço Steam
                         </span>
-                        <p className="text-base font-bold text-emerald-400">
-                          R$ {game.currentPrice?.toFixed(2) || '0.00'}
-                        </p>
+                        <div className="flex items-baseline gap-1">
+                          <span className="text-base font-bold text-emerald-400">
+                            {game.isFree ? 'Grátis' : `R$ ${game.currentPrice?.toFixed(2) || '0.00'}`}
+                          </span>
+                          {hasDiscount && (
+                            <span className="text-[10px] text-emerald-300 font-bold bg-emerald-950 px-1 rounded">
+                              -{game.discountPercent}%
+                            </span>
+                          )}
+                        </div>
                       </div>
                       <div>
-                        <span className="text-[10px] text-slate-400 uppercase font-semibold">
+                        <span className="text-[10px] text-slate-400 uppercase font-semibold block">
                           Preço Alvo
                         </span>
                         <p className="text-base font-bold text-amber-400">

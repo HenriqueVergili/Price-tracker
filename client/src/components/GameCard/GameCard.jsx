@@ -1,5 +1,5 @@
 import React from 'react';
-import { Heart, Star, Bell, Sparkles } from 'lucide-react';
+import { Heart, Star, Bell, Sparkles, ExternalLink, Tag } from 'lucide-react';
 
 export function GameCard({
   game,
@@ -11,6 +11,9 @@ export function GameCard({
 }) {
   const genres = (game.genres || []).slice(0, 3);
   const tags = (game.tags || []).slice(0, 3);
+
+  const hasDiscount = game.discountPercent > 0 && game.initialPrice > game.currentPrice;
+  const isFreeGame = game.isFree || game.currentPrice === 0;
 
   return (
     <div className="glass-card rounded-2xl overflow-hidden flex flex-col group relative">
@@ -37,6 +40,14 @@ export function GameCard({
           <div className="absolute top-3 left-3 flex items-center gap-1 bg-slate-900/80 backdrop-blur-md px-2.5 py-1 rounded-lg border border-amber-500/30 text-amber-400 text-xs font-bold">
             <Star className="w-3.5 h-3.5 fill-amber-400" />
             {game.rating.toFixed(1)}
+          </div>
+        )}
+
+        {/* Steam Discount Badge over Image */}
+        {hasDiscount && (
+          <div className="absolute bottom-3 left-3 flex items-center gap-1 bg-emerald-500 text-slate-950 font-black px-2.5 py-0.5 rounded-md text-xs shadow-lg shadow-emerald-500/40">
+            <Tag className="w-3 h-3" />
+            -{game.discountPercent}%
           </div>
         )}
 
@@ -79,10 +90,23 @@ export function GameCard({
             ))}
           </div>
 
-          {/* Title */}
-          <h3 className="font-bold text-base text-slate-100 group-hover:text-indigo-400 transition-colors line-clamp-1">
-            {game.name}
-          </h3>
+          {/* Title & Steam Link */}
+          <div className="flex items-start justify-between gap-2">
+            <h3 className="font-bold text-base text-slate-100 group-hover:text-indigo-400 transition-colors line-clamp-1">
+              {game.name}
+            </h3>
+            {game.steamUrl && (
+              <a
+                href={game.steamUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Abrir na loja da Steam"
+                className="text-slate-500 hover:text-sky-400 transition-colors p-0.5"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            )}
+          </div>
 
           {/* Tags */}
           <div className="flex flex-wrap gap-1 mt-1.5">
@@ -97,10 +121,23 @@ export function GameCard({
         {/* Price and Action Section */}
         <div className="pt-3 border-t border-slate-800 flex items-center justify-between">
           <div>
-            <span className="text-[11px] text-slate-400 block">Preço Atual</span>
-            <span className="text-base font-bold text-emerald-400">
-              R$ {game.currentPrice?.toFixed(2) || '49.90'}
-            </span>
+            <span className="text-[11px] text-slate-400 block">Preço Steam</span>
+            <div className="flex items-baseline gap-1.5">
+              {isFreeGame ? (
+                <span className="text-base font-bold text-emerald-400">Grátis</span>
+              ) : (
+                <>
+                  <span className="text-base font-bold text-emerald-400">
+                    R$ {game.currentPrice ? game.currentPrice.toFixed(2) : '49.90'}
+                  </span>
+                  {hasDiscount && (
+                    <span className="text-xs text-slate-500 line-through">
+                      R$ {game.initialPrice.toFixed(2)}
+                    </span>
+                  )}
+                </>
+              )}
+            </div>
           </div>
 
           {alert && (
