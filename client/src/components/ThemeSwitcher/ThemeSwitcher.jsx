@@ -3,13 +3,13 @@ import { Palette, Sparkles, Crosshair, Map, ShieldAlert, Check } from 'lucide-re
 
 export const THEMES = [
   {
-    id: 'default',
-    name: 'Cyberpunk Modern',
-    game: 'Padrão',
-    icon: Sparkles,
-    badgeColor: 'bg-indigo-600',
-    borderColor: 'border-indigo-500',
-    description: 'Interface escura moderna com glassmorphism e neon.',
+    id: 're1',
+    name: 'RE1 Inventory',
+    game: 'Resident Evil 1 (Padrão)',
+    icon: ShieldAlert,
+    badgeColor: 'bg-[#15181f] text-[#38ef7d] border-[#c7a75c]',
+    borderColor: 'border-[#38ef7d]',
+    description: 'Molduras industriais de sobrevivência e monitor ECG cardíaco.',
   },
   {
     id: 'cs16',
@@ -28,15 +28,6 @@ export const THEMES = [
     badgeColor: 'bg-[#ba1c24] text-white border-[#000000]',
     borderColor: 'border-[#ba1c24]',
     description: 'Fundo vermelho carmim icônico, tipografia de carimbo e molduras do Velho Oeste.',
-  },
-  {
-    id: 're1',
-    name: 'RE1 Inventory',
-    game: 'Resident Evil 1',
-    icon: ShieldAlert,
-    badgeColor: 'bg-[#15181f] text-[#38ef7d] border-[#c7a75c]',
-    borderColor: 'border-[#38ef7d]',
-    description: 'Molduras industriais de sobrevivência e monitor ECG cardíaco.',
   },
 ];
 

@@ -76,8 +76,8 @@ html[data-theme="cs16"],
   font-family: 'Share Tech Mono', 'Tahoma', monospace !important;
 }
 
-[data-theme="cs16"] .bg-indigo-600,
-[data-theme="cs16"] .bg-gradient-to-r,
+[data-theme="cs16"] button.bg-indigo-600,
+[data-theme="cs16"] button.bg-gradient-to-r,
 [data-theme="cs16"] nav button.bg-indigo-600 {
   background: #4a5342 !important;
   border: 2px solid !important;
@@ -209,8 +209,8 @@ html[data-theme="rdr2"],
   text-transform: uppercase !important;
 }
 
-[data-theme="rdr2"] .bg-indigo-600,
-[data-theme="rdr2"] .bg-gradient-to-r {
+[data-theme="rdr2"] button.bg-indigo-600,
+[data-theme="rdr2"] button.bg-gradient-to-r {
   background: #e52421 !important;
   color: #ffffff !important;
   border: 2px solid #000000 !important;
@@ -328,8 +328,8 @@ html[data-theme="re1"],
   border-radius: 0px !important;
 }
 
-[data-theme="re1"] .bg-indigo-600,
-[data-theme="re1"] .bg-gradient-to-r {
+[data-theme="re1"] button.bg-indigo-600,
+[data-theme="re1"] button.bg-gradient-to-r {
   background: linear-gradient(180deg, #2b323d 0%, #15181f 100%) !important;
   border: 2px solid #c7a75c !important;
   color: #c7a75c !important;
@@ -356,4 +356,59 @@ html[data-theme="re1"],
 
 .re1-ecg-pulse {
   animation: ecgPulse 1.2s infinite ease-in-out;
+}
+
+/* =========================================================
+   HEADER BRAND TYPOGRAPHY (Theme fonts with clean background/border)
+   ========================================================= */
+
+/* Common reset for header title across all custom themes */
+[data-theme="cs16"] header h1,
+[data-theme="rdr2"] header h1,
+[data-theme="re1"] header h1 {
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* 1. Counter-Strike 1.6 Header Brand */
+[data-theme="cs16"] header h1 {
+  font-family: 'Share Tech Mono', 'Tahoma', monospace !important;
+  color: #f5c22b !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1px !important;
+  text-shadow: 1px 1px 0px #000000 !important;
+}
+[data-theme="cs16"] header .text-slate-400 {
+  font-family: 'Share Tech Mono', monospace !important;
+  color: #d8decb !important;
+}
+
+/* 2. Red Dead Redemption 2 Header Brand */
+[data-theme="rdr2"] header h1 {
+  font-family: 'Alfa Slab One', 'Rye', Impact, serif !important;
+  color: #ffffff !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1.5px !important;
+  text-shadow: 2px 2px 0px #000000 !important;
+}
+[data-theme="rdr2"] header .text-slate-400 {
+  font-family: 'Georgia', serif !important;
+  color: #f7e6e7 !important;
+}
+
+/* 3. Resident Evil 1 Header Brand */
+[data-theme="re1"] header h1 {
+  font-family: 'Special Elite', monospace !important;
+  color: #c7a75c !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1.5px !important;
+  text-shadow: 0 0 8px rgba(199, 167, 92, 0.5) !important;
+}
+[data-theme="re1"] header .text-slate-400 {
+  font-family: 'Special Elite', monospace !important;
+  color: #cfd8e3 !important;
 }

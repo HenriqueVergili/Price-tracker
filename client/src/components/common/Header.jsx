@@ -13,7 +13,7 @@ export function Header({ activeTab, setActiveTab, user, onSimulateCheck, isCheck
             className="w-10 h-10 rounded-full shadow-lg shadow-indigo-500/20 object-cover border border-slate-700/60"
           />
           <div>
-            <h1 className="text-xl font-bold tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
+            <h1 className="text-xl font-bold tracking-tight text-white">
               Ink Ribbon Tracker
             </h1>
             <p className="text-xs text-slate-400">Steam Prices + RAWG.io + Smart Recommendations</p>

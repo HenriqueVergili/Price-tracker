@@ -18,7 +18,9 @@ export function App() {
   const [activeTab, setActiveTab] = useState('explore');
   const [currentUser, setCurrentUser] = useState(null);
   const [currentTheme, setCurrentTheme] = useState(() => {
-    return localStorage.getItem('price_tracker_theme') || 'default';
+    const saved = localStorage.getItem('price_tracker_theme');
+    if (!saved || saved === 'default') return 're1';
+    return saved;
   });
   const [modalState, setModalState] = useState({ isOpen: false, game: null, alert: null });
   const [isLoginOpen, setIsLoginOpen] = useState(false);
