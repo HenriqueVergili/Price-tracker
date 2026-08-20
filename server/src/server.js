@@ -17,7 +17,7 @@ const startServer = async () => {
     // 4. Inicia o servidor HTTP
     app.listen(ENV.PORT, () => {
       console.log(`=============================================`);
-      console.log(`🚀 Game Price Tracker Server rodando na porta ${ENV.PORT}`);
+      console.log(`🚀 Ink Ribbon Tracker Server rodando na porta ${ENV.PORT}`);
       console.log(`🌐 API Base: http://localhost:${ENV.PORT}/api`);
       console.log(`🩺 Health Check: http://localhost:${ENV.PORT}/health`);
       console.log(`=============================================`);

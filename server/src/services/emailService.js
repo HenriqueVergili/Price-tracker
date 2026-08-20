@@ -87,8 +87,8 @@ class EmailService {
         </div>
 
         <div style="margin-top: 24px; text-align: center; color: #64748b; font-size: 12px;">
-          <p style="margin: 4px 0;">Você recebeu este e-mail porque configurou um alerta no <strong>Game Price Tracker</strong>.</p>
-          <p style="margin: 4px 0;">Game Price Tracker & Recommendation Engine</p>
+          <p style="margin: 4px 0;">Você recebeu este e-mail porque configurou um alerta no <strong>Ink Ribbon Tracker</strong>.</p>
+          <p style="margin: 4px 0;">Ink Ribbon Tracker & Recommendation Engine</p>
         </div>
       </div>
     `;

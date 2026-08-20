@@ -11,6 +11,6 @@ export const ENV = {
     PORT: Number(process.env.EMAIL_PORT) || 587,
     USER: process.env.EMAIL_USER || '',
     PASS: process.env.EMAIL_PASS || '',
-    FROM: process.env.EMAIL_FROM || '"Game Price Tracker" <alerts@pricetracker.com>',
+    FROM: process.env.EMAIL_FROM || '"Ink Ribbon Tracker" <alerts@pricetracker.com>',
   },
 };

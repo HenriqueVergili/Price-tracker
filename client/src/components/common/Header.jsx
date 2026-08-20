@@ -7,12 +7,14 @@ export function Header({ activeTab, setActiveTab, user, onSimulateCheck, isCheck
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
         {/* Logo & Brand */}
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-gradient-to-tr from-indigo-600 to-cyan-500 text-white shadow-lg shadow-indigo-500/25">
-            <Gamepad2 className="w-6 h-6" />
-          </div>
+          <img 
+            src="/logo.png" 
+            alt="Ink Ribbon Tracker" 
+            className="w-10 h-10 rounded-full shadow-lg shadow-indigo-500/20 object-cover border border-slate-700/60"
+          />
           <div>
             <h1 className="text-xl font-bold tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
-              Price Tracker & Engine
+              Ink Ribbon Tracker
             </h1>
             <p className="text-xs text-slate-400">Steam Prices + RAWG.io + Smart Recommendations</p>
           </div>

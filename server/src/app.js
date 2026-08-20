@@ -15,7 +15,7 @@ export const createApp = () => {
   app.get('/health', (req, res) => {
     res.json({
       status: 'online',
-      service: 'Game Price Tracker API',
+      service: 'Ink Ribbon Tracker API',
       timestamp: new Date().toISOString(),
     });
   });
